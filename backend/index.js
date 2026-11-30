@@ -37,6 +37,10 @@ app.use("/user", userRoutes);
 app.use("/games", gamesRoute);
 app.use("/", googleAuthRoutes);
 
+app.get("/", (req, res) => {
+  res.status(200).json({ message: "MTXTracker API is running" });
+});
+
 app.get("/ping", (req, res) => {
   res.status(200).json({ message: "pong" });
 });

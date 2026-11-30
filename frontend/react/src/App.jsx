@@ -8,7 +8,7 @@ function App() {
     // Try to ping the backend until it responds (handles Render cold start)
     const pingBackend = async () => {
       try {
-        const res = await fetch("/ping");
+        const res = await fetch(`${import.meta.env.VITE_API_URL}/ping`);
         if (res.ok) {
           setLoading(false);
         } else {
